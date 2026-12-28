@@ -1,4 +1,4 @@
-# Hackeruna: varios agentes en un mismo repo
+# Capítulo 13. Hackeruna: varios agentes en un mismo repo
 
 Hackeruna es un sitio de noticias y proyectos: Angular delante y WordPress detrás. En ese repo trabaja más de un agente. Como en cualquier equipo, el problema deja de ser escribir código y pasa a ser no pisarse.
 
@@ -42,7 +42,7 @@ Por eso conviene:
 
 ## Este libro funciona igual
 
-El libro que lees vive en un repo abierto, con historial, cambios revisables y una lista de lo pendiente. Los borradores de los capítulos 9 a 13 se prepararon con un agente a partir de la documentación y el código de cada proyecto, para que después los revise el autor.
+El libro que lees vive en un repo abierto, con historial, cambios revisables y una lista de lo pendiente. Los capítulos 9 a 13 se prepararon con un agente, a partir de la documentación y el código de cada proyecto. Qué se cuenta y cuándo se publica lo decide una persona.
 
 Si encuentras un error, abre un issue. Es el mismo método, aplicado al texto.
 
@@ -54,3 +54,7 @@ Si encuentras un error, abre un issue. Es el mismo método, aplicado al texto.
 - Las personas deciden qué se fusiona y qué se publica.
 
 **Ejercicio.** Escribe el `HANDOFF.md` de tu proyecto en menos de una página. Dáselo a un agente en una conversación nueva y pídele que te explique el repo. Lo que responda mal es lo que falta.
+
+## Para seguir
+
+Has llegado al final. Empezaste con una herramienta que devolvía datos inventados y terminas con un método para que varios agentes trabajen en un producto real sin pisarse. Las librerías de este libro cambiarán; las preguntas siguen sirviendo: qué puede salir mal, cómo lo compruebo y quién decide. Ve y construye.

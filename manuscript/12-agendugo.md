@@ -1,4 +1,4 @@
-# Agendugo: reutilizar sin copiar
+# Capítulo 12. Agendugo: reutilizar sin copiar
 
 Agendugo es un SaaS de reservas y agenda para negocios de servicios. Cuando empezó ya existían dos bases de las que partir: una aplicación de reservas hecha para un solo negocio, y Timbra. La pregunta era cuál copiar.
 
@@ -39,7 +39,7 @@ Así cada producto puede cambiar por dentro sin romper al otro. Y un agente pued
 
 ## Decidir por escrito
 
-El primer cliente es de un sector, pero el producto debe servir para otros. Esa decisión está en un documento corto: contexto, decisión y consecuencias. Dice qué se hace ahora y qué queda para una segunda fase.
+El producto empieza por un sector, pero debe servir para otros. Esa decisión está en un documento corto: contexto, decisión y consecuencias. Dice qué se hace ahora y qué queda para una segunda fase.
 
 Para una persona es memoria. Para un agente es más: sin ese documento, cada conversación nueva puede volver a proponer lo que ya descartaste.
 

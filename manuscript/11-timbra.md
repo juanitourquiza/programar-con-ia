@@ -1,4 +1,4 @@
-# Timbra: IA donde equivocarse cuesta
+# Capítulo 11. Timbra: IA donde equivocarse cuesta
 
 Timbra es un SaaS de facturación electrónica para varias empresas, que empieza por Ecuador. Una factura no es una pantalla más: tiene efectos fiscales. Es un buen lugar para aprender qué decisiones no se delegan a un agente.
 

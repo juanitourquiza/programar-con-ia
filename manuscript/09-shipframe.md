@@ -1,4 +1,4 @@
-# ShipFrame: el método convertido en herramienta
+# Capítulo 9. ShipFrame: el método convertido en herramienta
 
 Un agente de IA escribe código muy rápido. Eso no significa que entregue bien. Puede empezar a editar antes de entender la tarea, decir que las pruebas pasan sin haberlas ejecutado o aprobar su propio trabajo.
 
@@ -6,11 +6,11 @@ Puedes corregirlo con buenas instrucciones, pero tendrías que repetirlas en cad
 
 ## El recorrido de una tarea
 
-```text
-Contexto → Descubrir → Planificar → Probar primero → Implementar → Revisar → Evidencia → PR
-```
+Este es el ciclo completo, tal como lo explica su web:
 
-Cada paso evita un fallo concreto:
+![Los ocho pasos de ShipFrame, del contexto al pull request. Captura de shipframe.hackeruna.com.](shipframe-pasos.png)
+
+No todos pesan igual. Estos son los que más fallos evitan:
 
 | Paso | Qué evita |
 |---|---|
@@ -19,6 +19,22 @@ Cada paso evita un fallo concreto:
 | Probar primero | Que escriba pruebas a la medida de su propio error |
 | Revisar | Que quien escribe el código sea quien lo aprueba |
 | Evidencia | Que «listo» signifique «creo que funciona» |
+
+## Quién hace cada cosa
+
+Detrás de esos pasos no hay un solo agente que lo hace todo. Hay varios, cada uno con un encargo:
+
+![Cómo se reparte el trabajo: entrada, orquestación, construcción, revisión y entrega. Captura de shipframe.hackeruna.com.](shipframe-flujo.png)
+
+Léelo de arriba abajo:
+
+1. **Entrada.** Un *hook*, un pequeño programa que se ejecuta con cada mensaje, separa las preguntas del trabajo real. Una pregunta se responde directamente.
+2. **Orquestación.** Un agente lee las reglas del proyecto y decide a qué especialista le toca. Si intenta editar archivos por su cuenta, se te pide aprobación.
+3. **Construcción.** Primero el plan, después las pruebas que fallan y al final el cambio que las hace pasar.
+4. **Revisión.** Otro agente aprueba o bloquea. Si bloquea, el trabajo vuelve atrás: es la flecha roja del diagrama.
+5. **Entrega.** Un pull request en borrador, con la salida real de los comandos.
+
+La idea sirve aunque nunca instales ShipFrame: **reparte los papeles y pon un control en cada paso donde un error salga caro.**
 
 ## Pruébalo
 

@@ -2,15 +2,13 @@
 
 La 2.ª edición actualiza el libro existente (`leanpub.com/programar-con-ia`). Así se conserva la dirección y quienes ya lo tienen reciben la nueva versión.
 
-## Importar la 1.ª edición
-
-1. En Leanpub, abre *Manuscript Versions* y pulsa *Create Archive* en la versión más reciente.
-2. Copia los capítulos a `manuscript/`.
-3. Añádelos a `manuscript/Book.txt`, antes de los capítulos 9 a 13.
+El repositorio es la fuente: primero se cambia aquí y después se lleva a Leanpub. La edición en español está en la rama `main` y la inglesa en la rama `en`; cada una tiene su carpeta `manuscript/`.
 
 ## Publicar una versión
 
-- **Con membresía Pro, Max o Ultra:** elige el modo de escritura GitHub e invita a Leanpub como colaborador del repo.
-- **Sin membresía:** copia los archivos al editor web de Leanpub.
-
-En ambos casos: genera la vista previa, revísala completa y publica. Después actualiza `CHANGELOG.md` y crea una etiqueta en Git.
+1. Actualiza `CHANGELOG.md` y sube los cambios a GitHub.
+2. Lleva el texto a Leanpub:
+   - **Con membresía Pro o superior:** elige el modo de escritura GitHub en cada libro e indica su rama. Leanpub lee `manuscript/` directamente.
+   - **Sin ella:** copia los capítulos cambiados al editor web. Allí los nombres no llevan `.md`.
+3. Genera la vista previa y revísala completa.
+4. Publica y crea una etiqueta en Git.

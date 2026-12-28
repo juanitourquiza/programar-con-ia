@@ -4,20 +4,25 @@ Cómo crear un SaaS moderno usando la IA como copiloto y como plataforma. Un lib
 
 **Leer en PDF o EPUB:** [Leanpub](https://leanpub.com/programar-con-ia), gratis o pagando lo que quieras.
 
-## Estado de la 2.ª edición
+**English edition:** branch [`en`](https://github.com/juanitourquiza/programar-con-ia/tree/en) · [Leanpub](https://leanpub.com/build-with-ai)
 
-| Capítulos | Estado |
+## 2.ª edición
+
+| Capítulos | Qué hay |
 |---|---|
-| Prefacio y 1 a 8 (1.ª edición, julio de 2026) | Pendientes de importar desde Leanpub |
-| 9. ShipFrame: el método convertido en herramienta | Borrador |
-| 10. Pulsai: un servidor MCP en producción | Borrador |
-| 11. Timbra: IA donde equivocarse cuesta | Borrador |
-| 12. Agendugo: reutilizar sin copiar | Borrador |
-| 13. Hackeruna: varios agentes en un mismo repo | Borrador |
+| Prefacio y 1 a 8 | Construir una app AI-native: MCP, OAuth, un modelo por dentro, producto y lanzamiento |
+| 9. ShipFrame | El método convertido en herramienta |
+| 10. Pulsai | Un servidor MCP en producción |
+| 11. Timbra | IA donde equivocarse cuesta |
+| 12. Agendugo | Reutilizar sin copiar |
+| 13. Hackeruna | Varios agentes en un mismo repo |
+
+El detalle de los cambios está en [CHANGELOG.md](CHANGELOG.md).
 
 ## Cómo está organizado
 
-- `manuscript/`: los capítulos en Markdown. `Book.txt` define el orden.
+- `manuscript/`: los capítulos en Markdown. `Book.txt` define el orden y `resources/` guarda las imágenes. GitHub no las muestra dentro del texto porque Leanpub las busca por su nombre.
+- `portada.png`: la portada.
 - `docs/publicar.md`: cómo se pasa una versión a Leanpub.
 - `CHANGELOG.md`: qué cambió en cada edición.
 

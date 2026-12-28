@@ -1,4 +1,4 @@
-# Pulsai: un servidor MCP en producción
+# Capítulo 10. Pulsai: un servidor MCP en producción
 
 Pulsai conecta los datos de entrenamiento de Garmin con Claude, ChatGPT y Gemini mediante un servidor MCP. Es el proyecto del que sale buena parte de este libro. Aquí interesa lo que aparece después del prototipo: varios usuarios, costes, fallos y un modelo que a veces se equivoca.
 
