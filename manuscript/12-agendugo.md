@@ -1,53 +1,53 @@
-# Capítulo 12. Agendugo: reutilizar sin copiar
+# Chapter 12. Agendugo: reuse without copying
 
-Agendugo es un SaaS de reservas y agenda para negocios de servicios. Cuando empezó ya existían dos bases de las que partir: una aplicación de reservas hecha para un solo negocio, y Timbra. La pregunta era cuál copiar.
+Agendugo is a booking and scheduling SaaS for service businesses. When it started there were already two bases to build on: a booking app made for a single business, and Timbra. The question was which one to copy.
 
-## La base que más se parece no siempre es la mejor
+## The closest-looking base isn't always the best
 
-La aplicación de reservas parecía la opción evidente, porque ya tenía citas y horarios. Pero estaba pensada para un único negocio y un único calendario. Añadir «empresa» a cada tabla, consulta y permiso habría sido reescribirla.
+The booking app looked like the obvious choice, because it already had appointments and schedules. But it was designed for one business and one calendar. Adding "company" to every table, query, and permission would have meant rewriting it.
 
-Timbra no tenía agenda, pero sí lo difícil de añadir después: separación entre empresas, accesos y estructura de proyecto. Se decidió usar Timbra como esqueleto y la aplicación de reservas como referencia del dominio.
+Timbra had no calendar, but it did have what is hard to add later: separation between companies, access control, and project structure. The decision was to use Timbra as the skeleton and the booking app as a reference for the domain.
 
-**La regla:** parte de la base que ya resuelve lo más difícil de cambiar, no de la que tiene más pantallas parecidas.
+**The rule:** start from the base that already solves what is hardest to change, not the one with the most similar screens.
 
-Con IA esto pesa más. Generar pantallas es barato; corregir una mala base sigue siendo caro.
+With AI this matters even more. Generating screens is cheap; fixing a bad foundation is still expensive.
 
-## Dos personas, el mismo turno
+## Two people, the same slot
 
-Dos clientes reservan las 10:00 a la vez. Ambos ven el hueco libre y ambos confirman. Si el código solo comprueba y luego guarda, tendrás dos citas en la misma hora.
+Two customers book 10:00 at the same time. Both see it free and both confirm. If the code only checks and then saves, you'll have two appointments in the same slot.
 
-Es un error clásico en el código generado, porque la versión ingenua pasa todas las pruebas que se ejecutan de una en una. La solución de Agendugo:
+It's a classic bug in generated code, because the naive version passes every test that runs one at a time. Agendugo's solution:
 
-1. Abre una transacción.
-2. Bloquea la fila del profesional.
-3. Vuelve a comprobar que el turno sigue libre.
-4. Guarda la cita y libera el bloqueo.
+1. Open a transaction.
+2. Lock the professional's row.
+3. Check again that the slot is still free.
+4. Save the appointment and release the lock.
 
-La segunda reserva espera, vuelve a comprobar y recibe un «ya no está disponible».
+The second booking waits, checks again, and gets a "no longer available."
 
-No basta con pedir «evita las dobles reservas». Pregunta **qué ocurre si dos peticiones llegan a la vez** y pide una prueba que lo demuestre.
+Asking to "avoid double bookings" isn't enough. Ask **what happens if two requests arrive at the same time**, and ask for a test that proves it.
 
-## Dos productos que se hablan
+## Two products talking to each other
 
-Cuando una cita queda pagada por completo, Agendugo puede enviar la venta a Timbra para facturarla. No comparten base de datos, solo una API:
+When an appointment is fully paid, Agendugo can send the sale to Timbra to be invoiced. They don't share a database, only an API:
 
-- Cada venta lleva una referencia externa que permite reconocerla.
-- Si faltan datos del cliente, la venta puede quedar en espera en lugar de perderse.
-- Agendugo consulta el resultado; no lo da por hecho.
+- Each sale carries an external reference that identifies it.
+- If customer details are missing, the sale can be put on hold instead of getting lost.
+- Agendugo checks the result; it doesn't take it for granted.
 
-Así cada producto puede cambiar por dentro sin romper al otro. Y un agente puede trabajar en uno sin tener que entender los dos.
+That way each product can change on the inside without breaking the other. And an agent can work on one without having to understand both.
 
-## Decidir por escrito
+## Decide in writing
 
-El producto empieza por un sector, pero debe servir para otros. Esa decisión está en un documento corto: contexto, decisión y consecuencias. Dice qué se hace ahora y qué queda para una segunda fase.
+The product starts with one industry, but it must serve others. That decision lives in a short document: context, decision, and consequences. It says what gets done now and what is left for a second phase.
 
-Para una persona es memoria. Para un agente es más: sin ese documento, cada conversación nueva puede volver a proponer lo que ya descartaste.
+For a person it's memory. For an agent it's more than that: without the document, every new conversation may propose again what you already ruled out.
 
-## Lo que te llevas
+## What to take away
 
-- Elige la base por lo que cuesta cambiar.
-- Pregunta siempre por la concurrencia.
-- Integra por API, con referencias propias y estados que se consultan.
-- Escribe también las decisiones que descartaste.
+- Choose your base by what is expensive to change.
+- Always ask about concurrency.
+- Integrate through an API, with your own references and states you can query.
+- Write down the decisions you rejected too.
 
-**Ejercicio.** Busca en tu proyecto un «comprobar y luego guardar». Escribe una prueba con dos peticiones simultáneas y mira qué pasa.
+**Exercise.** Find a "check, then save" in your project. Write a test with two simultaneous requests and see what happens.

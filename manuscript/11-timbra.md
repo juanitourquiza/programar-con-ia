@@ -1,53 +1,53 @@
-# Capítulo 11. Timbra: IA donde equivocarse cuesta
+# Chapter 11. Timbra: AI where mistakes are expensive
 
-Timbra es un SaaS de facturación electrónica para varias empresas, que empieza por Ecuador. Una factura no es una pantalla más: tiene efectos fiscales. Es un buen lugar para aprender qué decisiones no se delegan a un agente.
+Timbra is a multi-company e-invoicing SaaS that starts with Ecuador. An invoice isn't just another screen: it has tax consequences. It's a good place to learn which decisions you don't delegate to an agent.
 
-## Auditar antes de reutilizar
+## Audit before you reuse
 
-Había dos repositorios antiguos de facturación. Lo tentador era pedirle a la IA que los modernizara. Lo primero fue pedirle una auditoría, sin tocar nada.
+There were two old invoicing repositories. The temptation was to ask AI to modernize them. The first step was to ask for an audit, touching nothing.
 
-El resultado cambió el plan: la lógica fiscal estaba dentro de controladores muy grandes, y las únicas pruebas eran las de ejemplo del framework. Se decidió empezar de nuevo y traer solo lo que superara una revisión, pruebas y el contraste con la normativa vigente.
+The result changed the plan: the tax logic sat inside very large controllers, and the only tests were the framework's examples. The decision was to start over and bring in only what survived a review, tests, and a check against current regulations.
 
-La auditoría también dejó escrito lo que **no** había comprobado. Pídelo siempre: un informe sin límites declarados parece más seguro de lo que es.
+The audit also wrote down what it had **not** checked. Always ask for that: a report that doesn't state its limits looks safer than it is.
 
-## Los estados dicen la verdad
+## States tell the truth
 
-En facturación hay palabras que se parecen y no significan lo mismo:
+Invoicing has words that look alike and don't mean the same thing:
 
-| Estado | Qué significa |
+| State | What it means |
 |---|---|
-| Recibida | La solicitud llegó |
-| Aprobada | Una persona la revisó |
-| Pagada | Se registró el dinero |
-| Autorizada | La administración tributaria la aceptó |
+| Received | The request arrived |
+| Approved | A person reviewed it |
+| Paid | The money was recorded |
+| Authorized | The tax authority accepted it |
 
-Si el código o el agente las mezclan, alguien creerá que tiene una factura válida cuando no la tiene. Por eso la regla está escrita en las instrucciones del proyecto: una solicitud aprobada nunca se describe como una factura emitida.
+If the code or the agent mixes them up, someone will believe they have a valid invoice when they don't. That's why the rule is written in the project's instructions: an approved request is never described as an issued invoice.
 
-## Reintentar sin duplicar
+## Retry without duplicating
 
-Una aplicación envía una venta y se corta la red. ¿Llegó? Si la envía otra vez, podría duplicarla. La solución es una clave de idempotencia, un identificador que acompaña a la operación:
+An app sends a sale and the network drops. Did it arrive? Sending it again could duplicate it. The solution is an idempotency key, an identifier that travels with the operation:
 
 ```http
 POST /api/v1/integration/invoice-requests
-Idempotency-Key: cita-184-finalizada
+Idempotency-Key: appointment-184-completed
 ```
 
-- Misma clave y mismo contenido: devuelve la solicitud que ya existe.
-- Misma clave y contenido distinto: la rechaza con un `409`.
+- Same key and same content: it returns the request that already exists.
+- Same key and different content: it rejects it with a `409`.
 
-La segunda regla se olvida con facilidad, y es la que descubre errores en quien llama.
+The second rule is easy to forget, and it's the one that uncovers bugs in the caller.
 
-## Autorizaciones que no se suponen
+## Permissions are never assumed
 
-Las instrucciones de Timbra dicen qué no puede hacer un agente por su cuenta: emitir facturas reales, procesar pagos o desplegar a producción. Cada una necesita un permiso explícito y puntual.
+Timbra's instructions say what an agent may not do on its own: issue real invoices, process payments, or deploy to production. Each one needs explicit, one-time permission.
 
-Esas reglas no están solo en un documento. El envío al entorno de pruebas de la administración tributaria está apagado por defecto y hay que activarlo a propósito. **Una instrucción orienta al agente; un control en el código lo detiene.**
+Those rules don't live only in a document. Sending to the tax authority's test environment is off by default and has to be switched on deliberately. **An instruction guides the agent; a control in the code stops it.**
 
-## Lo que te llevas
+## What to take away
 
-- Pide primero una auditoría y exige que declare sus límites.
-- Nombra los estados según lo que de verdad ocurrió.
-- Toda operación con dinero necesita idempotencia.
-- Lo irreversible se bloquea en el código, no solo en las instrucciones.
+- Ask for an audit first, and require it to state its limits.
+- Name states after what actually happened.
+- Every operation involving money needs idempotency.
+- Block the irreversible in the code, not just in the instructions.
 
-**Ejercicio.** Haz una lista de las acciones irreversibles de tu proyecto. Junto a cada una anota qué la detiene hoy: ¿una instrucción o un control?
+**Exercise.** List the irreversible actions in your project. Next to each one, note what stops it today: an instruction or a control?

@@ -1,60 +1,60 @@
-# Capítulo 13. Hackeruna: varios agentes en un mismo repo
+# Chapter 13. Hackeruna: several agents in one repo
 
-Hackeruna es un sitio de noticias y proyectos: Angular delante y WordPress detrás. En ese repo trabaja más de un agente. Como en cualquier equipo, el problema deja de ser escribir código y pasa a ser no pisarse.
+Hackeruna is a news and projects site: Angular in front and WordPress behind. More than one agent works in that repo. As on any team, the problem stops being writing code and becomes staying out of each other's way.
 
-## Un archivo para el relevo
+## A file for the handoff
 
-Un agente nuevo no recuerda lo que hizo el anterior. `HANDOFF.md` resuelve ese vacío: explica qué es el repo, cómo se trabaja en él y qué debe saber quien llega.
+A new agent doesn't remember what the previous one did. `HANDOFF.md` fills that gap: it explains what the repo is, how work is done in it, and what a newcomer must know.
 
-Un buen relevo responde a cuatro preguntas:
+A good handoff answers four questions:
 
-1. ¿Qué es esto y dónde está cada parte?
-2. ¿Quién puede hacer qué?
-3. ¿Qué no se debe tocar sin permiso?
-4. ¿Qué quedó a medias?
+1. What is this, and where is each part?
+2. Who can do what?
+3. What must not be touched without permission?
+4. What was left half done?
 
-Debe ser corto. Si crece demasiado, separa la documentación y deja aquí solo los enlaces.
+It should be short. If it grows too much, move the documentation elsewhere and leave only the links here.
 
-## Reglas de convivencia
+## House rules
 
-- **Un agente por defecto para el código.** Los demás intervienen cuando se les pide.
-- **Una rama por agente**, con su nombre delante: `claude/...` o `hermes/...`.
-- **Una copia de trabajo para cada uno**, con `git worktree`, para que no compartan archivos a medio editar.
-- **Nada va directo a `main`.** Todo termina en un pull request.
-- **El despliegue lo decide una persona.**
+- **One default agent for code.** The others step in when asked.
+- **One branch per agent**, with its name in front: `claude/...` or `hermes/...`.
+- **A working copy for each one**, using `git worktree`, so they don't share half-edited files.
+- **Nothing goes straight to `main`.** Everything ends in a pull request.
+- **A person decides when to deploy.**
 
-Crear una copia de trabajo es un solo comando:
+Creating a working copy takes a single command:
 
 ```bash
-git worktree add ../mi-proyecto-claude -b claude/mejora-buscador
+git worktree add ../my-project-claude -b claude/better-search
 ```
 
-## La IA que revisa también se protege
+## The AI that reviews needs protection too
 
-Cada pull request puede recibir la revisión automática de un modelo. Eso añade un riesgo: el revisor lee texto que escribió otra persona, y ese texto puede intentar darle órdenes.
+Every pull request can get an automatic review from a model. That adds a risk: the reviewer reads text someone else wrote, and that text may try to give it orders.
 
-Por eso conviene:
+So it pays to:
 
-- Dar al revisor solo los permisos que necesita.
-- No ejecutarlo con secretos sobre código que llega de un fork.
-- Tratar el contenido del pull request como datos, nunca como instrucciones.
-- Dejar la decisión final a una persona.
+- Give the reviewer only the permissions it needs.
+- Never run it with secrets on code coming from a fork.
+- Treat the contents of the pull request as data, never as instructions.
+- Leave the final decision to a person.
 
-## Este libro funciona igual
+## This book works the same way
 
-El libro que lees vive en un repo abierto, con historial, cambios revisables y una lista de lo pendiente. Los capítulos 9 a 13 se prepararon con un agente, a partir de la documentación y el código de cada proyecto. Qué se cuenta y cuándo se publica lo decide una persona.
+The book you're reading lives in an open repo, with history, reviewable changes, and a list of what's pending. Chapters 9 to 13 were prepared with an agent, from each project's documentation and code. What gets told and when it's published is a person's decision.
 
-Si encuentras un error, abre un issue. Es el mismo método, aplicado al texto.
+If you find a mistake, open an issue. It's the same method, applied to text.
 
-## Lo que te llevas
+## What to take away
 
-- Escribe el relevo antes de necesitarlo.
-- Aísla a cada agente con su rama y su copia de trabajo.
-- Un revisor automático es otra entrada que hay que proteger.
-- Las personas deciden qué se fusiona y qué se publica.
+- Write the handoff before you need it.
+- Isolate each agent with its own branch and working copy.
+- An automatic reviewer is one more input to protect.
+- People decide what gets merged and what gets published.
 
-**Ejercicio.** Escribe el `HANDOFF.md` de tu proyecto en menos de una página. Dáselo a un agente en una conversación nueva y pídele que te explique el repo. Lo que responda mal es lo que falta.
+**Exercise.** Write your project's `HANDOFF.md` in under a page. Give it to an agent in a new conversation and ask it to explain the repo to you. Whatever it gets wrong is what's missing.
 
-## Para seguir
+## Where to go next
 
-Has llegado al final. Empezaste con una herramienta que devolvía datos inventados y terminas con un método para que varios agentes trabajen en un producto real sin pisarse. Las librerías de este libro cambiarán; las preguntas siguen sirviendo: qué puede salir mal, cómo lo compruebo y quién decide. Ve y construye.
+You've reached the end. You started with a tool that returned made-up data and you finish with a method for several agents to work on a real product without getting in each other's way. The libraries in this book will change; the questions will still serve you: what can go wrong, how do I check it, and who decides. Go and build.

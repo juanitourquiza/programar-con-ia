@@ -1,82 +1,82 @@
-# Capítulo 9. ShipFrame: el método convertido en herramienta
+# Chapter 9. ShipFrame: the method turned into a tool
 
-Un agente de IA escribe código muy rápido. Eso no significa que entregue bien. Puede empezar a editar antes de entender la tarea, decir que las pruebas pasan sin haberlas ejecutado o aprobar su propio trabajo.
+An AI agent writes code very fast. That doesn't mean it delivers well. It may start editing before it understands the task, say the tests pass without having run them, or approve its own work.
 
-Puedes corregirlo con buenas instrucciones, pero tendrías que repetirlas en cada proyecto y en cada conversación. ShipFrame nace de ahí: es el método de trabajo escrito como archivos que el agente lee y sigue. Es de código abierto, con licencia MIT, y funciona con Claude Code, Codex, OpenCode y otros agentes que leen `AGENTS.md`.
+You can fix that with good instructions, but you'd have to repeat them in every project and every conversation. That's where ShipFrame comes from: it's the way of working written down as files the agent reads and follows. It's open source, MIT-licensed, and works with Claude Code, Codex, OpenCode, and other agents that read `AGENTS.md`.
 
-## El recorrido de una tarea
+## The path of a task
 
-Este es el ciclo completo, tal como lo explica su web:
+This is the full cycle, as its website explains it:
 
-![Los ocho pasos de ShipFrame, del contexto al pull request. Captura de shipframe.hackeruna.com.](shipframe-pasos.png)
+![The eight steps of ShipFrame, from context to pull request. Screenshot of shipframe.hackeruna.com.](shipframe-steps.png)
 
-No todos pesan igual. Estos son los que más fallos evitan:
+They don't all carry the same weight. These are the ones that prevent the most failures:
 
-| Paso | Qué evita |
+| Step | What it prevents |
 |---|---|
-| Contexto | Que el agente invente la arquitectura en vez de leerla |
-| Planificar | Que resuelva un problema distinto del que pediste |
-| Probar primero | Que escriba pruebas a la medida de su propio error |
-| Revisar | Que quien escribe el código sea quien lo aprueba |
-| Evidencia | Que «listo» signifique «creo que funciona» |
+| Context | The agent inventing the architecture instead of reading it |
+| Plan | Solving a different problem from the one you asked about |
+| Test first | Writing tests tailored to its own mistake |
+| Review | The one who writes the code also approving it |
+| Evidence | "Done" meaning "I think it works" |
 
-## Quién hace cada cosa
+## Who does what
 
-Detrás de esos pasos no hay un solo agente que lo hace todo. Hay varios, cada uno con un encargo:
+Behind those steps there isn't a single agent doing everything. There are several, each with its own job:
 
-![Cómo se reparte el trabajo: entrada, orquestación, construcción, revisión y entrega. Captura de shipframe.hackeruna.com.](shipframe-flujo.png)
+![How the work is split: entry, orchestration, build, review, and delivery. Screenshot of shipframe.hackeruna.com.](shipframe-flow.png)
 
-Léelo de arriba abajo:
+Read it from top to bottom:
 
-1. **Entrada.** Un *hook*, un pequeño programa que se ejecuta con cada mensaje, separa las preguntas del trabajo real. Una pregunta se responde directamente.
-2. **Orquestación.** Un agente lee las reglas del proyecto y decide a qué especialista le toca. Si intenta editar archivos por su cuenta, se te pide aprobación.
-3. **Construcción.** Primero el plan, después las pruebas que fallan y al final el cambio que las hace pasar.
-4. **Revisión.** Otro agente aprueba o bloquea. Si bloquea, el trabajo vuelve atrás: es la flecha roja del diagrama.
-5. **Entrega.** Un pull request en borrador, con la salida real de los comandos.
+1. **Entry.** A *hook*, a small program that runs with every message, separates questions from real work. A question gets a direct answer.
+2. **Orchestration.** One agent reads the project's rules and decides which specialist should take over. If it tries to edit files itself, you're asked to approve.
+3. **Build.** First the plan, then the failing tests, and finally the change that makes them pass.
+4. **Review.** Another agent approves or blocks. If it blocks, the work goes back: that's the red arrow in the diagram.
+5. **Delivery.** A draft pull request with the real output of the commands.
 
-La idea sirve aunque nunca instales ShipFrame: **reparte los papeles y pon un control en cada paso donde un error salga caro.**
+The idea is useful even if you never install ShipFrame: **split the roles and put a check at every step where a mistake is expensive.**
 
-## Pruébalo
+## Try it
 
-Dentro de un proyecto tuyo:
+Inside one of your projects:
 
 ```bash
 npx shipframe install --claude
 npx shipframe init --dry-run
 ```
 
-El primer comando lo instala para Claude Code. El segundo muestra el perfil que crearía para tu proyecto, sin escribirlo. Si te convence, repítelo sin `--dry-run`.
+The first command installs it for Claude Code. The second shows the profile it would create for your project, without writing it. If you like it, run it again without `--dry-run`.
 
-Después pide las cosas con normalidad:
+Then ask for things normally:
 
 ```text
-Planifica el issue 42 y divídelo en subtareas.
-Implementa el límite de intentos del login según el plan, con las pruebas primero.
-Revisa mis cambios antes de abrir el PR.
+Plan issue 42 and split it into subtasks.
+Implement the login attempt limit according to the plan, tests first.
+Review my changes before I open the PR.
 ```
 
-Si no tienes un proyecto a mano, `shipframe-demo` es un repo pequeño con issues reales para practicar.
+If you don't have a project at hand, `shipframe-demo` is a small repo with real issues to practice on.
 
-## Un error, paso a paso
+## One bug, step by step
 
-Supón que un formulario acepta fechas pasadas. Sin método, pides «arréglalo» y recibes un cambio que parece correcto. Con método:
+Suppose a form accepts dates in the past. Without a method, you ask "fix it" and get a change that looks right. With one:
 
-1. El agente reproduce el error y escribe una prueba que falla.
-2. Hace el cambio más pequeño que la hace pasar.
-3. Ejecuta el resto de las pruebas.
-4. Otro agente, que no escribió el código, revisa el cambio.
-5. El PR incluye la salida real de los comandos.
+1. The agent reproduces the bug and writes a failing test.
+2. It makes the smallest change that gets the test to pass.
+3. It runs the rest of the tests.
+4. Another agent, one that didn't write the code, reviews the change.
+5. The PR includes the real output of the commands.
 
-La diferencia está en lo que recibes: además del código, la prueba de que funciona.
+The difference is in what you receive: the code, plus the proof that it works.
 
-## Cuándo no usarlo
+## When not to use it
 
-Una pregunta no necesita un plan y un cambio de texto no necesita cinco agentes. Cada paso cuesta tiempo y tokens. Usa el recorrido completo cuando un error salga caro, y una parte cuando no.
+A question doesn't need a plan, and a wording change doesn't need five agents. Every step costs time and tokens. Use the full path when a mistake would be expensive, and part of it when it wouldn't.
 
-## Lo que te llevas
+## What to take away
 
-- Si repites una instrucción en cada conversación, escríbela en un archivo del repo.
-- Pide evidencia, no afirmaciones.
-- Separa a quien escribe de quien revisa, también cuando ambos son agentes.
+- If you repeat an instruction in every conversation, write it in a file in the repo.
+- Ask for evidence, not claims.
+- Keep the writer and the reviewer separate, even when both are agents.
 
-**Ejercicio.** Toma el último error que corregiste con IA. ¿Había una prueba que fallara antes del cambio? Si no la había, escríbela ahora y comprueba que falla sin tu corrección.
+**Exercise.** Take the last bug you fixed with AI. Was there a test that failed before the change? If not, write it now and check that it fails without your fix.

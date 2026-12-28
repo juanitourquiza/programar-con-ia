@@ -1,14 +1,7 @@
-# Cómo contribuir
+# Contributing
 
-- **Un error o algo que no se entiende:** abre un issue con el capítulo y la frase.
-- **Una corrección pequeña:** abre un pull request directamente.
-- **Un cambio grande o un capítulo nuevo:** abre primero un issue para acordar el enfoque.
+- **A mistake or something unclear:** open an issue with the chapter and the sentence.
+- **A small fix:** open a pull request against the `en` branch.
+- **A big change:** open an issue first.
 
-## Reglas del texto
-
-- Español claro, frases cortas y tuteo.
-- Toda afirmación técnica debe poder comprobarse. Si depende de una versión, indícala.
-- Los casos cuentan decisiones y lo aprendido. No incluyen credenciales, datos de clientes ni fallos de seguridad sin corregir.
-- Si usaste IA para escribir, revisa cada dato antes de enviarlo.
-
-Al contribuir aceptas publicar tu aporte bajo la licencia CC BY 4.0 del libro.
+Never include credentials, customer data, or unpatched security flaws. By contributing you agree to publish your work under the book's CC BY 4.0 license.

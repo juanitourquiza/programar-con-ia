@@ -1,48 +1,48 @@
-# Capítulo 10. Pulsai: un servidor MCP en producción
+# Chapter 10. Pulsai: an MCP server in production
 
-Pulsai conecta los datos de entrenamiento de Garmin con Claude, ChatGPT y Gemini mediante un servidor MCP. Es el proyecto del que sale buena parte de este libro. Aquí interesa lo que aparece después del prototipo: varios usuarios, costes, fallos y un modelo que a veces se equivoca.
+Pulsai connects Garmin training data to Claude, ChatGPT, and Gemini through an MCP server. Much of this book comes from that project. What matters here is what shows up after the prototype: many users, costs, failures, and a model that is sometimes wrong.
 
-## Partir de algo que ya funciona
+## Start from something that already works
 
-Pulsai no escribió su conector desde cero. Parte de `garmin_mcp`, un proyecto abierto pensado para una sola persona en su propio equipo. El trabajo fue convertirlo en un servicio para muchos: identificar a cada usuario, separar sus datos, aplicar su plan y limitar el uso.
+Pulsai didn't write its connector from scratch. It builds on `garmin_mcp`, an open project designed for one person on their own machine. The work was turning it into a service for many: identifying each user, separating their data, applying their plan, and limiting usage.
 
-El código propio vive en una carpeta aparte, sin mezclarse con el original. Gracias a eso se pueden seguir incorporando las mejoras del proyecto de origen.
+Pulsai's own code lives in a separate folder, not mixed with the original. That makes it possible to keep bringing in improvements from the source project.
 
-**La lección:** cuando adaptes un proyecto abierto, pon tu parte al lado y no encima.
+**The lesson:** when you adapt an open project, put your part next to it, not on top of it.
 
-## La IA dentro del producto
+## AI inside the product
 
-Además del servidor MCP, Pulsai tiene un Coach: un chat que responde usando las mismas herramientas. Al ponerlo frente a usuarios reales hicieron falta reglas que un prototipo no tiene.
+Besides the MCP server, Pulsai has a Coach: a chat that answers using the same tools. Putting it in front of real users called for rules a prototype doesn't have.
 
-### Un presupuesto por mensaje
+### A budget per message
 
-Un modelo con herramientas puede encadenar llamadas sin fin. El Coach tiene un máximo por mensaje, cinco al escribir este capítulo, y también un límite de tiempo.
+A model with tools can chain calls endlessly. The Coach has a maximum per message, five at the time of writing, and a time limit too.
 
-Lo importante es qué pasa al llegar al límite. El sistema pide una última respuesta **sin herramientas**, en la que el modelo debe usar solo lo que ya comprobó y decir qué le faltó. El usuario recibe una respuesta parcial y honesta en lugar de un error.
+What matters is what happens when the limit is reached. The system asks for one last answer **without tools**, in which the model must use only what it has already checked and say what is missing. The user gets a partial, honest answer instead of an error.
 
-### Validar antes de ejecutar
+### Validate before executing
 
-El modelo propone los argumentos y el servidor los valida contra el esquema de la herramienta. Si están mal, devuelve una explicación para que los corrija, y no se ejecuta nada.
+The model proposes the arguments and the server validates them against the tool's schema. If they're wrong, it returns an explanation so the model can correct them, and nothing is executed.
 
-### «No lo sé» también es un resultado
+### "I don't know" is also a result
 
-Si una escritura se corta por tiempo, puede haberse completado o no. Repetirla podría duplicarla, y anunciar que salió bien podría ser mentira. En ese caso el Coach no afirma que funcionó ni reintenta solo: pide al usuario que lo compruebe.
+If a write is cut off by a timeout, it may or may not have completed. Repeating it could duplicate it, and announcing success could be a lie. In that case the Coach neither claims it worked nor retries on its own: it asks the user to check.
 
-### El modelo no tiene reloj
+### The model has no clock
 
-Pregúntale qué entrenaste «hoy» y tendrá que adivinar la fecha. Por eso cada petición incluye el día y la fecha en la zona horaria del usuario. Parece un detalle, hasta que alguien pregunta de noche desde Quito y el servidor ya está en mañana.
+Ask it what you trained "today" and it will have to guess the date. That's why every request includes the day and date in the user's time zone. It looks like a detail, until someone asks at night from Quito and the server is already in tomorrow.
 
-## Cobrar sin sorpresas
+## Charging without surprises
 
-Cada pregunta a un modelo tiene un coste, así que el plan gratuito y el de pago tienen cupos distintos. Hay dos reglas que conviene copiar:
+Every question to a model has a cost, so the free and paid plans have different quotas. Two rules are worth copying:
 
-- Reserva el cupo al empezar y devuélvelo si la respuesta falla.
-- Ten un interruptor de apagado en el servidor, que no dependa de publicar una versión nueva.
+- Reserve the quota at the start and give it back if the answer fails.
+- Keep an off switch on the server, one that doesn't depend on releasing a new version.
 
-## Lo que te llevas
+## What to take away
 
-- Una herramienta MCP es una API que usará alguien muy creativo. Valida todo.
-- Diseña qué ocurre al llegar a cada límite, no solo el límite.
-- Distingue entre «falló» y «no sé si falló».
+- An MCP tool is an API that a very creative caller will use. Validate everything.
+- Design what happens when each limit is reached, not just the limit.
+- Tell "it failed" apart from "I don't know whether it failed."
 
-**Ejercicio.** Elige una herramienta de tu servidor que escriba datos. Corta la conexión justo después de enviar la petición. ¿Qué le dice tu aplicación al usuario?
+**Exercise.** Pick a tool on your server that writes data. Cut the connection right after sending the request. What does your app tell the user?
